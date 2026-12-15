@@ -18,15 +18,21 @@ Error checklist:
 - #REF!: keep D:E under/right of D1 empty so the result can spill."""
 
 
+def write_entry():
+    for directory in ("/output", "./output"):
+        try:
+            os.makedirs(directory, exist_ok=True)
+            with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as f:
+                f.write(TEXT)
+            return
+        except OSError:
+            continue
+    raise OSError("no writable output directory")
+
+
 def main():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(TEXT)
-    except OSError:
-        os.makedirs("./output", exist_ok=True)
-        with open("./output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(TEXT)
+    assert 1 <= len(TEXT) <= 1000
+    write_entry()
 
 
 if __name__ == "__main__":
